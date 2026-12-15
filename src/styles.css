@@ -592,6 +592,19 @@ p {
   }
 }
 
+@media (width <= 480px) {
+  .booking-form__secondary {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .booking-form__secondary .text-button {
+    width: 100%;
+    min-height: 42px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
