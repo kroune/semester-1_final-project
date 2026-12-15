@@ -1,7 +1,7 @@
 import type { BookingDraft } from '../models/types'
 import { isRecord } from '../domain/validation'
 
-const DRAFT_KEY = 'ryadom:draft:v1'
+const DRAFT_KEY = 'ryadom:draft:v1:defense'
 
 export interface DraftResult {
   draft: BookingDraft | null
