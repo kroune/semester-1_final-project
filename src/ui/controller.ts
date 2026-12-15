@@ -238,7 +238,8 @@ export class AppController {
     const query = this.filters.search.trim().toLocaleLowerCase('ru')
     const visible = this.items.filter(
       (item) =>
-        item.title.toLocaleLowerCase('ru').includes(query) &&
+        (item.title.toLocaleLowerCase('ru').includes(query) ||
+          item.description.toLocaleLowerCase('ru').includes(query)) &&
         (this.filters.category === 'all' || item.category === this.filters.category),
     )
     const filtersActive = this.filters.search !== '' || this.filters.category !== 'all'
