@@ -204,7 +204,8 @@ export class AppController {
       this.checkSelectedItem()
       return true
     } catch (error) {
-      this.itemsError = errorMessage(error)
+      const reason = errorMessage(error).replace(/\.+$/, '')
+      this.itemsError = `Не удалось загрузить каталог: ${reason}. Повторите попытку.`
       return false
     } finally {
       this.itemsLoading = false
