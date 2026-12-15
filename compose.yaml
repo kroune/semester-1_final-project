@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - '${PORT:-3000}:3000'
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_FILE: /app/data-runtime/data.json
+    volumes:
+      - bookings-data:/app/data-runtime
+    init: true
+    restart: unless-stopped
+
+volumes:
+  bookings-data:

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Страница учебного проекта Рядом" />
+    <title>Рядом — страница проекта</title>
+    <link rel="stylesheet" href="page.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="brand">Рядом · страница проекта</span>
+        <h1>Экологические акции рядом</h1>
+        <p>
+          Учебный сервис экологического волонтёрского центра: каталог акций, поиск, бронирование
+          мест в команде и отмена заявок. Каталог и заявки хранятся в JSON через собственный Node.js
+          API.
+        </p>
+        <nav>
+          <a href="__REPOSITORY_URL__">Репозиторий</a>
+          <a href="__REPOSITORY_URL__#запуск">Запуск</a>
+          <a href="__RUN_URL__">Проверки CI</a>
+        </nav>
+        <p class="meta">
+          Версия <strong>__COMMIT__</strong> · Образ <code>__IMAGE__</code><br />Это страница
+          проекта. Полный сервис запускается в Node.js или Docker.
+        </p>
+      </header>
+
+      <section>
+        <h2>Как это выглядит</h2>
+        <div class="grid">
+          <figure>
+            <img
+              src="screenshots/catalog.png"
+              alt="Каталог экологических акций и форма бронирования"
+              width="1280"
+              height="900"
+            />
+            <figcaption>Каталог, фильтры и выбранная акция.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="screenshots/booking.png"
+              alt="Сохранённая заявка волонтёра"
+              width="1280"
+              height="900"
+            />
+            <figcaption>Заявка после сохранения на сервере.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Запуск в Docker</h2>
+        <pre><code>docker compose up --build
+# открыть http://localhost:3000</code></pre>
+        <p>
+          Данные сохраняются в volume <code>bookings-data</code>. Команды разработки, сброс seed и
+          переменные описаны в <a href="__REPOSITORY_URL__#запуск">README</a>.
+        </p>
+      </section>
+
+      <footer>Учебный проект · Все акции вымышлены · Версия __COMMIT__</footer>
+    </main>
+  </body>
+</html>

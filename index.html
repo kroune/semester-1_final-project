@@ -3,14 +3,206 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Старт семестрового проекта</title>
+    <meta name="description" content="Экологические волонтёрские акции в вашем районе." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Рядом — экологические акции</title>
   </head>
   <body>
-    <main>
-      <h1>Стартовый проект</h1>
-      <p id="startup-status">Модуль TypeScript ещё не подключён.</p>
-      <p>Задание и требования находятся в README.md.</p>
+    <a class="skip-link" href="#catalog">Перейти к акциям</a>
+    <header class="header page-width">
+      <a class="header__brand" href="#top">Рядом</a>
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a href="#catalog">Акции</a>
+        <a href="#bookings">Заявки</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero page-width" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <h1 id="hero-title">Экологические акции рядом</h1>
+          <p class="hero__description">
+            Выберите уборку двора, парка или акцию по сортировке мусора и запишитесь в команду.
+          </p>
+          <a class="button button--primary" href="#catalog">Выбрать акцию</a>
+        </div>
+        <img id="hero-image" class="hero__image" alt="Дерево в парке" width="512" height="512" />
+      </section>
+
+      <div id="notice" class="notice page-width" role="status" aria-live="polite" hidden></div>
+
+      <section id="catalog" class="catalog page-width" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Акции</h2>
+        <div class="catalog__layout">
+          <div class="catalog__main">
+            <div class="filters" role="search" aria-label="Поиск по акциям">
+              <div class="filters__search">
+                <label for="search">Поиск по названию</label>
+                <input
+                  id="search"
+                  name="search"
+                  type="search"
+                  placeholder="Например, парк"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="filters__category">
+                <label for="category">Категория</label>
+                <select id="category" name="category">
+                  <option value="all">Все категории</option>
+                </select>
+              </div>
+            </div>
+            <div class="catalog__summary">
+              <p id="catalog-count" aria-live="polite">Загрузка акций…</p>
+              <button id="reset-filters" class="text-button" type="button" hidden>
+                Сбросить фильтры
+              </button>
+            </div>
+            <div id="catalog-status" class="state" role="status">
+              <p>Загрузка акций…</p>
+            </div>
+            <div id="catalog-error" class="state state--error" role="alert" hidden>
+              <p>Не удалось загрузить акции.</p>
+              <button id="retry-items" class="button button--secondary" type="button">
+                Повторить
+              </button>
+            </div>
+            <div id="catalog-empty" class="state" hidden>
+              <h3>Ничего не найдено</h3>
+              <p>Измените запрос или категорию.</p>
+              <button id="empty-reset" class="button button--secondary" type="button">
+                Сбросить фильтры
+              </button>
+            </div>
+            <div
+              id="catalog-list"
+              class="catalog__grid"
+              data-testid="catalog"
+              aria-label="Список акций"
+            ></div>
+          </div>
+
+          <aside id="booking-panel" class="booking-panel" aria-labelledby="booking-title">
+            <h2 id="booking-title" tabindex="-1">Заявка на участие</h2>
+            <div id="details-empty" class="booking-panel__empty">
+              <p>Выберите акцию из каталога.</p>
+            </div>
+            <div id="details" class="details" data-testid="item-details" hidden>
+              <p id="details-category" class="details__category"></p>
+              <h3 id="details-title"></h3>
+              <p id="details-description"></p>
+              <dl class="details__facts">
+                <div>
+                  <dt>Тип участия</dt>
+                  <dd id="details-feature"></dd>
+                </div>
+                <div>
+                  <dt>Свободно</dt>
+                  <dd id="details-remaining"></dd>
+                </div>
+              </dl>
+            </div>
+
+            <form id="booking-form" class="booking-form" novalidate>
+              <input id="item-id" name="itemId" type="hidden" />
+              <p id="item-id-error" class="field-error" role="alert"></p>
+              <div class="field">
+                <label for="name">Имя</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  minlength="2"
+                  maxlength="60"
+                  autocomplete="name"
+                  required
+                  aria-describedby="name-error"
+                />
+                <p id="name-error" class="field-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  maxlength="120"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-error"
+                />
+                <p id="email-error" class="field-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="quantity">Количество мест (1–5)</label>
+                <input
+                  id="quantity"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="1"
+                  inputmode="numeric"
+                  required
+                  aria-describedby="quantity-error"
+                />
+                <p id="quantity-error" class="field-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="comment">Комментарий (необязательно)</label>
+                <textarea
+                  id="comment"
+                  name="comment"
+                  rows="3"
+                  maxlength="200"
+                  aria-describedby="comment-error"
+                ></textarea>
+                <p id="comment-error" class="field-error" role="alert"></p>
+              </div>
+              <p id="form-error" class="form-error" role="alert"></p>
+              <button
+                id="submit-booking"
+                class="button button--primary booking-form__submit"
+                type="submit"
+                disabled
+              >
+                Забронировать
+              </button>
+              <div class="booking-form__secondary">
+                <button id="save-draft" class="text-button" type="button">
+                  Сохранить черновик
+                </button>
+                <button id="clear-form" class="text-button" type="button">Очистить форму</button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <section id="bookings" class="bookings page-width" aria-labelledby="bookings-title">
+        <div class="bookings__heading">
+          <h2 id="bookings-title">Заявки</h2>
+          <button id="refresh-bookings" class="text-button" type="button">Обновить</button>
+        </div>
+        <div id="bookings-status" class="state" role="status"><p>Загрузка заявок…</p></div>
+        <div id="bookings-empty" class="state" hidden>
+          <p>Заявок пока нет.</p>
+        </div>
+        <div id="bookings-error" class="state state--error" role="alert" hidden>
+          <p>Не удалось обновить заявки.</p>
+          <button id="retry-bookings" class="button button--secondary" type="button">
+            Повторить
+          </button>
+        </div>
+        <div id="bookings-list" class="bookings__list" data-testid="bookings"></div>
+      </section>
     </main>
+
+    <footer class="footer page-width">
+      <p>Учебный проект. Все акции вымышлены.</p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
