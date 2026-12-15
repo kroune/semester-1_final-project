@@ -118,7 +118,7 @@ export class AppController {
       this.keepFilters()
       this.renderCatalog()
     })
-    this.catalogList.addEventListener('item-select', (event) => {
+    this.catalogList.addEventListener('defense-select', (event) => {
       if (event instanceof ItemSelectEvent) this.selectItem(event.detail.id)
     })
     this.resetFiltersButton.addEventListener('click', () => this.resetFilters())

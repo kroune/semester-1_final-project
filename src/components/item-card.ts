@@ -8,7 +8,7 @@ function required<T>(value: T | null): T {
 
 export class ItemSelectEvent extends CustomEvent<{ id: string }> {
   constructor(id: string) {
-    super('item-select', { detail: { id }, bubbles: true, composed: true })
+    super('defense-select', { detail: { id }, bubbles: true, composed: true })
   }
 }
 
