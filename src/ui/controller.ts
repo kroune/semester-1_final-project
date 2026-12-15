@@ -4,7 +4,14 @@ import { ItemSelectEvent } from '../components/item-card'
 import { isQuantityAvailable } from '../domain/availability'
 import { bookingInputFromFormData, validateBookingInput } from '../domain/validation'
 import { CATEGORIES } from '../models/types'
-import type { Booking, BookingDraft, BookingErrors, CatalogFilters, Item } from '../models/types'
+import type {
+  Booking,
+  BookingDraft,
+  BookingErrors,
+  BookingStatus,
+  CatalogFilters,
+  Item,
+} from '../models/types'
 import { clearDraft, loadDraft, saveDraft } from '../storage/draft'
 import { loadFilters, saveFilters } from '../storage/filters'
 
@@ -19,6 +26,10 @@ function errorMessage(error: unknown): string {
   if (error instanceof TypeError)
     return 'Сервер недоступен. Проверьте соединение и повторите запрос.'
   return 'Что-то пошло не так. Попробуйте ещё раз.'
+}
+
+function bookingStatusLabel(status: BookingStatus): string {
+  return status === 'active' ? 'Действует' : 'Отменена'
 }
 
 function placeWord(quantity: number): string {
@@ -337,7 +348,7 @@ export class AppController {
         this.items.find((item) => item.id === booking.itemId)?.title ?? 'Акция недоступна'
       const status = document.createElement('span')
       status.className = `booking-card__status booking-card__status--${booking.status}`
-      status.textContent = booking.status === 'active' ? 'Активна' : 'Отменена'
+      status.textContent = bookingStatusLabel(booking.status)
       heading.append(title, status)
 
       const meta = document.createElement('p')
