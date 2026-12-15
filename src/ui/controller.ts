@@ -4,7 +4,14 @@ import { ItemSelectEvent } from '../components/item-card'
 import { isQuantityAvailable } from '../domain/availability'
 import { bookingInputFromFormData, validateBookingInput } from '../domain/validation'
 import { CATEGORIES } from '../models/types'
-import type { Booking, BookingDraft, BookingErrors, CatalogFilters, Item } from '../models/types'
+import type {
+  Booking,
+  BookingDraft,
+  BookingErrors,
+  BookingStatus,
+  CatalogFilters,
+  Item,
+} from '../models/types'
 import { clearDraft, loadDraft, saveDraft } from '../storage/draft'
 import { loadFilters, saveFilters } from '../storage/filters'
 
@@ -19,6 +26,10 @@ function errorMessage(error: unknown): string {
   if (error instanceof TypeError)
     return 'Сервер недоступен. Проверьте соединение и повторите запрос.'
   return 'Что-то пошло не так. Попробуйте ещё раз.'
+}
+
+function bookingStatusLabel(status: BookingStatus): string {
+  return status === 'active' ? 'Действует' : 'Отменена'
 }
 
 function placeWord(quantity: number): string {
@@ -47,6 +58,7 @@ export class AppController {
   private readonly email = byId('email', HTMLInputElement)
   private readonly quantity = byId('quantity', HTMLInputElement)
   private readonly comment = byId('comment', HTMLTextAreaElement)
+  private readonly commentCounter = byId('comment-counter', HTMLOutputElement)
   private readonly submit = byId('submit-booking', HTMLButtonElement)
   private readonly bookingsStatus = byId('bookings-status', HTMLElement)
   private readonly bookingsEmpty = byId('bookings-empty', HTMLElement)
@@ -117,7 +129,7 @@ export class AppController {
       this.keepFilters()
       this.renderCatalog()
     })
-    this.catalogList.addEventListener('item-select', (event) => {
+    this.catalogList.addEventListener('defense-select', (event) => {
       if (event instanceof ItemSelectEvent) this.selectItem(event.detail.id)
     })
     this.resetFiltersButton.addEventListener('click', () => this.resetFilters())
@@ -139,6 +151,7 @@ export class AppController {
     })
     byId('save-draft', HTMLButtonElement).addEventListener('click', () => this.saveCurrentDraft())
     byId('clear-form', HTMLButtonElement).addEventListener('click', () => this.clearForm())
+    this.comment.addEventListener('input', () => this.updateCommentCounter())
     this.form.addEventListener('submit', (event) => {
       event.preventDefault()
       void this.submitBooking()
@@ -191,7 +204,8 @@ export class AppController {
       this.checkSelectedItem()
       return true
     } catch (error) {
-      this.itemsError = errorMessage(error)
+      const reason = errorMessage(error).replace(/\.+$/, '')
+      this.itemsError = `Не удалось загрузить каталог: ${reason}. Повторите попытку.`
       return false
     } finally {
       this.itemsLoading = false
@@ -232,13 +246,19 @@ export class AppController {
     this.renderCatalog()
     this.renderDetails()
     this.renderBookings()
+    this.updateCommentCounter()
+  }
+
+  private updateCommentCounter(): void {
+    this.commentCounter.textContent = `Комментарий: ${this.comment.value.length} / 200`
   }
 
   private renderCatalog(): void {
     const query = this.filters.search.trim().toLocaleLowerCase('ru')
     const visible = this.items.filter(
       (item) =>
-        item.title.toLocaleLowerCase('ru').includes(query) &&
+        (item.title.toLocaleLowerCase('ru').includes(query) ||
+          item.description.toLocaleLowerCase('ru').includes(query)) &&
         (this.filters.category === 'all' || item.category === this.filters.category),
     )
     const filtersActive = this.filters.search !== '' || this.filters.category !== 'all'
@@ -329,7 +349,7 @@ export class AppController {
         this.items.find((item) => item.id === booking.itemId)?.title ?? 'Акция недоступна'
       const status = document.createElement('span')
       status.className = `booking-card__status booking-card__status--${booking.status}`
-      status.textContent = booking.status === 'active' ? 'Активна' : 'Отменена'
+      status.textContent = bookingStatusLabel(booking.status)
       heading.append(title, status)
 
       const meta = document.createElement('p')
@@ -460,6 +480,7 @@ export class AppController {
     this.quantity.value = '1'
     this.comment.value = ''
     this.clearErrors()
+    this.updateCommentCounter()
   }
 
   private clearForm(): void {
@@ -467,6 +488,7 @@ export class AppController {
     this.selectedId = ''
     this.itemId.value = ''
     this.clearErrors()
+    this.updateCommentCounter()
     const warning = clearDraft()
     this.renderCatalog()
     this.renderDetails()

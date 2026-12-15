@@ -420,6 +420,14 @@ p {
   border-color: var(--color-error);
 }
 
+.field-counter {
+  margin-top: 4px;
+  display: block;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
 .field-error,
 .form-error {
   margin: 4px 0 0;
@@ -589,6 +597,19 @@ p {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
+  }
+}
+
+@media (width <= 480px) {
+  .booking-form__secondary {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .booking-form__secondary .text-button {
+    width: 100%;
+    min-height: 42px;
   }
 }
 
