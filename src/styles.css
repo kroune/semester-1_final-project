@@ -420,6 +420,14 @@ p {
   border-color: var(--color-error);
 }
 
+.field-counter {
+  margin-top: 4px;
+  display: block;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
 .field-error,
 .form-error {
   margin: 4px 0 0;

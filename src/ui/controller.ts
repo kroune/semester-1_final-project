@@ -47,6 +47,7 @@ export class AppController {
   private readonly email = byId('email', HTMLInputElement)
   private readonly quantity = byId('quantity', HTMLInputElement)
   private readonly comment = byId('comment', HTMLTextAreaElement)
+  private readonly commentCounter = byId('comment-counter', HTMLOutputElement)
   private readonly submit = byId('submit-booking', HTMLButtonElement)
   private readonly bookingsStatus = byId('bookings-status', HTMLElement)
   private readonly bookingsEmpty = byId('bookings-empty', HTMLElement)
@@ -139,6 +140,7 @@ export class AppController {
     })
     byId('save-draft', HTMLButtonElement).addEventListener('click', () => this.saveCurrentDraft())
     byId('clear-form', HTMLButtonElement).addEventListener('click', () => this.clearForm())
+    this.comment.addEventListener('input', () => this.updateCommentCounter())
     this.form.addEventListener('submit', (event) => {
       event.preventDefault()
       void this.submitBooking()
@@ -232,6 +234,11 @@ export class AppController {
     this.renderCatalog()
     this.renderDetails()
     this.renderBookings()
+    this.updateCommentCounter()
+  }
+
+  private updateCommentCounter(): void {
+    this.commentCounter.textContent = `Комментарий: ${this.comment.value.length} / 200`
   }
 
   private renderCatalog(): void {
@@ -461,6 +468,7 @@ export class AppController {
     this.quantity.value = '1'
     this.comment.value = ''
     this.clearErrors()
+    this.updateCommentCounter()
   }
 
   private clearForm(): void {
@@ -468,6 +476,7 @@ export class AppController {
     this.selectedId = ''
     this.itemId.value = ''
     this.clearErrors()
+    this.updateCommentCounter()
     const warning = clearDraft()
     this.renderCatalog()
     this.renderDetails()

@@ -157,8 +157,11 @@
                   name="comment"
                   rows="3"
                   maxlength="200"
-                  aria-describedby="comment-error"
+                  aria-describedby="comment-counter comment-error"
                 ></textarea>
+                <output id="comment-counter" class="field-counter" for="comment">
+                  Комментарий: 0 / 200
+                </output>
                 <p id="comment-error" class="field-error" role="alert"></p>
               </div>
               <p id="form-error" class="form-error" role="alert"></p>
