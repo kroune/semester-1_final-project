@@ -29,8 +29,8 @@ export function validateBookingPayload(value) {
   if (email.length > 120 || !emailPattern.test(email)) {
     invalid('Email должен соответствовать формату name@example.ru.')
   }
-  if (!Number.isInteger(value.quantity) || value.quantity < 1 || value.quantity > 5) {
-    invalid('Количество должно быть целым числом от 1 до 5.')
+  if (!Number.isInteger(value.quantity) || value.quantity < 1 || value.quantity > 3) {
+    invalid('Количество должно быть целым числом от 1 до 3.')
   }
   if (
     value.comment !== undefined &&
